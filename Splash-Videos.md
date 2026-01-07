@@ -41,11 +41,14 @@ C:\Program Files (x86)\Steam\config\uioverrides\movies\bigpicture_startup.webm
 1. Create these folders if they don’t exist:
    - `C:\Program Files (x86)\Steam\config\uioverrides\`
    - `C:\Program Files (x86)\Steam\config\uioverrides\movies\`
-2. Copy the provided empty WebM file from this repo:
-   - `extras/bigpicture_startup.webm`
+2. Copy the provided blank WebM file from this repo:
+   - [`extras/bigpicture_startup.webm`](../extras/bigpicture_startup.webm)
 3. Paste/overwrite it at:
    - `C:\Program Files (x86)\Steam\config\uioverrides\movies\bigpicture_startup.webm`
 4. Restart Steam (fully exit Steam, then relaunch).
+5. In **Steam Big Picture Mode**, go to:
+   - **Settings → Customization**
+   - Find the **Startup Movie** option and select the new blank `bigpicture_startup.webm` entry (it should appear after the override is in place).
 
 > Note: this is inside Program Files, so you may need Administrator permission to create folders / copy the file.
 
