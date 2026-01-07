@@ -22,5 +22,32 @@ Common options in `[Splash]`:
 `SafetyMaxMs` is a hard timeout so the splash cannot hang forever if playback fails.
 Set it longer than your video duration.
 
+## Steam’s own Big Picture startup movie (optional override)
+
+Steam Big Picture Mode plays its own built-in startup movie when BPM launches. Steam doesn’t provide a clean UI toggle
+to fully disable it, so if you’re using **SteamShell’s splash video** you may want to silence Steam’s movie to avoid
+“double splash” behavior.
+
+### Workaround: override with an empty `bigpicture_startup.webm`
+Steam supports UI overrides via `uioverrides`. If you place a replacement file at the path below, Steam will use it
+instead of the built-in movie.
+
+**Target path:**
+```
+C:\Program Files (x86)\Steam\config\uioverrides\movies\bigpicture_startup.webm
+```
+
+**Steps**
+1. Create these folders if they don’t exist:
+   - `C:\Program Files (x86)\Steam\config\uioverrides\`
+   - `C:\Program Files (x86)\Steam\config\uioverrides\movies\`
+2. Copy the provided empty WebM file from this repo:
+   - `extras/bigpicture_startup.webm`
+3. Paste/overwrite it at:
+   - `C:\Program Files (x86)\Steam\config\uioverrides\movies\bigpicture_startup.webm`
+4. Restart Steam (fully exit Steam, then relaunch).
+
+> Note: this is inside Program Files, so you may need Administrator permission to create folders / copy the file.
+
 ## Debug overlay
 If enabled (depending on build), the splash can display basic status/errors to help diagnose playback issues.
