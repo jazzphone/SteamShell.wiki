@@ -26,9 +26,9 @@ If the checkbox is missing, disable Windows Hello-only sign-in in:
 | Value name | Example | What it does |
 |---|---|---|
 | `AutoAdminLogon` | `1` | Enables automatic logon |
-| `DefaultUserName` | `Jason` | Account username |
+| `DefaultUserName` | `UserNameHere` | Account username |
 | `DefaultPassword` | `yourPasswordHere` | Password for the account |
-| `DefaultDomainName` | `MYPC` | PC name (or domain). For most home PCs, this is your computer name |
+| `DefaultDomainName` | `DOMAINNAMEHERE` | PC name (or domain). For most home PCs, this is your computer name |
 
 4. Reboot to test.
 
