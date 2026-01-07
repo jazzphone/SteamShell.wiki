@@ -29,8 +29,4 @@ and includes a controller-driven desktop navigation layer.
 - Optional mpv startup video splash (with fail-safes)
 
 ## Screenshots
-(If your repo stores images under `docs/images/`, you can embed them here too.)
-
-![SteamShell Control Panel](../docs/images/control-panel.png)
-
-![SteamShell Control Panel mockup](../docs/images/control-panel-mockup.png)
+![SteamShell Control Panel](../images/control-panel.png)
