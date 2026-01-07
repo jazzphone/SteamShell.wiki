@@ -29,4 +29,4 @@ and includes a controller-driven desktop navigation layer.
 - Optional mpv startup video splash (with fail-safes)
 
 ## Screenshots
-![SteamShell Control Panel](../images/control-panel.png)
+![SteamShell Control Panel](images/control-panel.png)
