@@ -78,3 +78,4 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultD
 ## Reduce distractions
 - Disable noisy notifications
 - Keep display scaling consistent
+- Enable Do Not Disturb
