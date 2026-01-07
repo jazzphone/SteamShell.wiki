@@ -27,6 +27,3 @@ and includes a controller-driven desktop navigation layer.
 - Control Panel + log viewer
 - Controller mouse mode (hold View/Back) + configurable short/long mappings
 - Optional mpv startup video splash (with fail-safes)
-
-## Screenshots
-![SteamShell Control Panel](images/control-panel.png)
