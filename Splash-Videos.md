@@ -41,8 +41,8 @@ C:\Program Files (x86)\Steam\config\uioverrides\movies\bigpicture_startup.webm
 1. Create these folders if they don’t exist:
    - `C:\Program Files (x86)\Steam\config\uioverrides\`
    - `C:\Program Files (x86)\Steam\config\uioverrides\movies\`
-2. Copy the provided blank WebM file from this repo:
-   - [`extras/bigpicture_startup.webm`](https://github.com/jazzphone/SteamShell/raw/refs/heads/main/extras/bigpicture_startup.webm)
+2. Copy the provided blank WebM file from this repo: (Click Link below or go to the extras folder)
+   - [`bigpicture_startup.webm`](https://github.com/jazzphone/SteamShell/raw/refs/heads/main/extras/bigpicture_startup.webm)
 3. Paste/overwrite it at:
    - `C:\Program Files (x86)\Steam\config\uioverrides\movies\bigpicture_startup.webm`
 4. Restart Steam (fully exit Steam, then relaunch).
