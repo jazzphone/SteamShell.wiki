@@ -42,7 +42,7 @@ C:\Program Files (x86)\Steam\config\uioverrides\movies\bigpicture_startup.webm
    - `C:\Program Files (x86)\Steam\config\uioverrides\`
    - `C:\Program Files (x86)\Steam\config\uioverrides\movies\`
 2. Copy the provided blank WebM file from this repo:
-   - [`extras/bigpicture_startup.webm`](../extras/bigpicture_startup.webm)
+   - [`extras/bigpicture_startup.webm`](/extras/bigpicture_startup.webm)
 3. Paste/overwrite it at:
    - `C:\Program Files (x86)\Steam\config\uioverrides\movies\bigpicture_startup.webm`
 4. Restart Steam (fully exit Steam, then relaunch).
