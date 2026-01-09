@@ -1,7 +1,7 @@
 Welcome to the SteamShell wiki!
 # SteamShell Wiki
 
-**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
+**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Launcher Cleanup](Launcher-Cleanup) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
 
 
 Welcome! This wiki is the “reader-friendly” documentation for SteamShell. Each page is short and focused.
@@ -9,6 +9,7 @@ Welcome! This wiki is the “reader-friendly” documentation for SteamShell. Ea
 ## Quick links
 - New install: [Install](Install)
 - Tune behavior: [Settings](Settings)
+- Auto-close launchers after games: [Launcher Cleanup](Launcher-Cleanup)
 - Fix issues: [Debugging](Debugging)
 - Customize controller actions: [Controller Mappings](Controller-Mappings)
 - Configure startup splash: [Splash Videos](Splash-Videos)
@@ -27,3 +28,4 @@ and includes a controller-driven desktop navigation layer.
 - Control Panel + log viewer
 - Controller mouse mode (hold View/Back) + configurable short/long mappings
 - Optional mpv startup video splash (with fail-safes)
+- Launcher Cleanup (closes leftover launchers/helpers after returning to Steam)
