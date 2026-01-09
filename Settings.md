@@ -1,6 +1,6 @@
 # Settings
 
-**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
+**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Launcher Cleanup](Launcher-Cleanup) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
 
 
 This page lists **every setting** in `SteamShellSettings.ini`, with a description and the script’s default value.
@@ -96,6 +96,34 @@ Notes:
 | `ScoreCpuAboveThreshold` | `20` | Score bonus if CPU >= GameCPUThresholdPercent |
 | `ScoreCpuNonZeroBonus` | `15` | Score bonus if CPU > 0 but below threshold |
 | `GameMinScoreToActivate` | `60` | Minimum score required to activate the best candidate |
+
+## [LauncherCleanup]
+
+Launcher Cleanup closes/kills leftover launchers and helpers after you exit a game and return to Steam.
+
+Trigger rules (high level):
+- Steam must be foreground for `SteamForegroundSec`
+- A cooldown applies between runs
+- If `RequireNoGame=true`, SteamShell must decide “no game is running”
+- EXE lists determine what gets closed/killed
+
+| Setting | Default | Description |
+|---|---:|---|
+| `Enable` | `false` | Enable Launcher Cleanup |
+| `HardKill` | `false` | If true, uses aggressive termination when graceful close fails |
+| `SteamForegroundSec` | `30` | Steam must be foreground this many seconds before cleanup triggers |
+| `CooldownSec` | `300` | Minimum seconds between cleanup attempts |
+| `RequireNoGame` | `true` | Only run cleanup when “no game running” is detected |
+| `UseCpuAudio` | `true` | Use CPU/audio-based detection for the no-game gate (recommended) |
+| `CpuThreshold` | `8` | CPU threshold used by the no-game detection gate |
+| `AudioPeakThreshold` | `0.01` | Audio peak threshold used by the no-game detection gate |
+| `LauncherExeList` | *(see INI)* | Pipe-separated launcher UI EXEs to close/kill (e.g. `UbisoftConnect.exe|upc.exe|EADesktop.exe`) |
+| `BackgroundExeList` | *(see INI)* | Pipe-separated helper/background EXEs to kill (e.g. `UplayWebCore.exe|EABackgroundService.exe`) |
+| `ExcludeExeList` | `` | Optional pipe-separated EXEs to ignore for “game running” detection |
+
+Notes:
+- If your INI already contains `LauncherExeList=` and `BackgroundExeList=`, those values override script defaults.
+- For EA App specifically, clicking **X** often only closes the window (minimize-to-tray). Cleanup will terminate `EADesktop.exe` when it triggers.
 
 ## [Logging]
 
