@@ -29,3 +29,4 @@ and includes a controller-driven desktop navigation layer.
 - Controller mouse mode (hold View/Back) + configurable short/long mappings
 - Optional mpv startup video splash (with fail-safes)
 - Launcher Cleanup (closes leftover launchers/helpers after returning to Steam)
+- Clean exit to desktop
