@@ -117,13 +117,16 @@ Trigger rules (high level):
 | `UseCpuAudio` | `true` | Use CPU/audio-based detection for the no-game gate (recommended) |
 | `CpuThreshold` | `8` | CPU threshold used by the no-game detection gate |
 | `AudioPeakThreshold` | `0.01` | Audio peak threshold used by the no-game detection gate |
-| `LauncherExeList` | *(see INI)* | Pipe-separated launcher UI EXEs to close/kill (e.g. `UbisoftConnect.exe|upc.exe|EADesktop.exe`) |
-| `BackgroundExeList` | *(see INI)* | Pipe-separated helper/background EXEs to kill (e.g. `UplayWebCore.exe|EABackgroundService.exe`) |
+| `DownloadGuard` | `true` | If true, skip cleanup when a launcher/helper looks busy (possible download/update) |
+| `DownloadGuardMode` | `Balanced` | `Off` \| `Balanced` \| `Strict` (how sensitive the guard is) |
+| `LauncherExeList` | *(see INI)* | Pipe-separated launcher UI EXEs to close/kill (e.g. `UbisoftConnect.exe|upc.exe|EADesktop.exe|Heroic.exe`) |
+| `BackgroundExeList` | *(see INI)* | Pipe-separated helper/background EXEs to kill (e.g. `UplayWebCore.exe|EABackgroundService.exe|legendary.exe`) |
 | `ExcludeExeList` | `` | Optional pipe-separated EXEs to ignore for “game running” detection |
 
 Notes:
 - If your INI already contains `LauncherExeList=` and `BackgroundExeList=`, those values override script defaults.
 - For EA App specifically, clicking **X** often only closes the window (minimize-to-tray). Cleanup will terminate `EADesktop.exe` when it triggers.
+- `DownloadGuardMode=Balanced` is recommended for most setups. Use `Strict` only if you prefer “better safe than sorry” behavior (it may delay cleanup more often).
 
 ## [Logging]
 
