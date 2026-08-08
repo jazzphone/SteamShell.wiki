@@ -1,7 +1,5 @@
 # Tips
 
-**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
-
 
 Optional Windows tweaks that make a boot-to-Steam PC feel more like a console.
 

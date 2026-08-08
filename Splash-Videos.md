@@ -1,7 +1,5 @@
 # Splash Videos
 
-**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
-
 
 SteamShell supports either a black splash screen or an **mpv-powered** startup video splash.
 

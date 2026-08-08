@@ -1,40 +1,80 @@
 # Install
 
-**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
-
-
 ## Requirements
-- Windows 10/11
-- **AutoHotkey v2** (script is written for AHK v2.x)
+
+- Windows 10 or 11
 - Steam installed
-- Optional (for video splash): **mpv** available on disk (see [Splash Videos](Splash-Videos))
+- A controller (Xbox-class works out of the box; others can be [taught](Controller-Learner))
 
-## Files
-Typical layout:
-- `SteamShell-Maximize-ChatGPT-v15-SplashVideo.ahk` (or compiled `SteamShell.exe`)
-- `SteamShellSettings.ini` (auto-created on first run)
-- `docs/` (documentation)
-- `docs/images/` (screenshots)
+Running from **source** additionally needs AutoHotkey **v2.0.19 or newer, 64-bit**.
+The released `.exe` is already compiled and needs none of that.
 
-## Quick start
-1. Place SteamShell in its own folder.
-2. Run the script once. It will generate `SteamShellSettings.ini` if missing.
-3. Open the Control Panel (**Ctrl+Alt+Shift+P**) and confirm:
-   - Steam path is correct
-   - Focus helpers are enabled as desired
-   - Controller mode works (hold View/Back)
-4. (Optional) Configure video splash (see [Splash Videos](Splash-Videos)).
+## Which product do I want?
 
-## Boot-to-Steam (optional)
-There are two common approaches:
+|  | **SteamShell** | **SteamShell XFE** |
+|---|---|---|
+| Replaces the Windows shell | **Yes** | No |
+| Boots to Steam Big Picture | Yes | No — you use Xbox FSE |
+| Controller pointer + Quick Menu | Yes | Yes |
+| Window management, focus assist | Full | Lightweight assist |
+| Display / HDR / audio / RTSS | Yes | Yes |
+| If it goes wrong | You may need to restore the shell | Close it |
 
-### Option A: Startup shortcut (simplest)
-- Put a shortcut to SteamShell in:
-  - `shell:startup` (per-user startup folder)
+**Not sure? Start with XFE.** It is portable, changes nothing permanent, and gives you
+the controller experience. Move to the shell replacement once you trust it.
 
-### Option B: Shell replacement (kiosk-style)
-SteamShell supports a “shell replacement” approach for console-style boots. If you do this:
-- Keep an emergency escape path: **Ctrl+Alt+Shift+E**
-- Test thoroughly before relying on it.
+## Installing
 
-When Steam exits, SteamShell restores desktop state (taskbar + Explorer) and then resets Winlogon shell back to SteamShell for next boot.
+1. Download **`SteamShell.exe`** from the
+   [latest release](https://github.com/jazzphone/SteamShell/releases/latest).
+   One executable installs both products.
+2. Put it somewhere sensible and run it.
+3. The **Setup Assistant** opens on first run.
+
+### Setup Assistant
+
+It walks through:
+
+- **Which product** — standalone shell, or the XFE companion.
+- **Install mode** — *Standard* (a managed copy in a fixed location), *Custom* (you pick
+  the folder), or *Portable* (runs where it sits, nothing registered).
+- **Applications** — Steam is required and is detected automatically. RTSS is optional.
+- **Shell registration** — whether SteamShell becomes the Windows shell. **This is the
+  step with consequences.** You can skip it and launch manually first.
+- **Auto-login** — optional, so a console-style box boots straight in.
+
+Everything it does is reversible from Settings → Advanced, and it records what it
+installed so a later run can tell a moved installation from a fresh one.
+
+## Trying it without committing
+
+Register **nothing** and just run `SteamShell.exe`. It will launch Big Picture and manage
+focus without touching the shell registry. Close it and you're back to normal.
+
+Safer still: install **XFE** instead, which never touches the shell at all.
+
+## Making it the shell
+
+If you do register it as the shell, before you reboot:
+
+- **Know the escape key.** `Ctrl+Alt+Shift+E` registers Explorer as the shell and exits.
+- **Have a keyboard attached.** Worth it for a kiosk build, at least the first time.
+- **Have a second account** that still uses Explorer, or a way to reach Safe Mode.
+
+`SteamShell.exe /safe` starts in Safe Mode: it stays non-elevated, keeps Explorer
+available, and does not start the elevated helper.
+
+## Verifying the download
+
+The released binary is committed in the repository at
+`releases/2.0.0/current/SteamShell.exe`, and its SHA-256 is listed in
+`releases/2.0.0/RELEASE.md` alongside the exact source that built it.
+
+```powershell
+Get-FileHash .\SteamShell.exe -Algorithm SHA256
+```
+
+## Uninstalling
+
+Settings → Advanced → **Permanently Restore Explorer** puts the shell back, then remove
+the folder. If SteamShell can't determine what it installed, it asks rather than guessing.

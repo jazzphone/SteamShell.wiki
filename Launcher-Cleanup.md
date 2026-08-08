@@ -1,7 +1,5 @@
 # Launcher Cleanup
 
-**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Launcher Cleanup](Launcher-Cleanup) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
-
 
 Launcher Cleanup is a console-style “housekeeping” feature for Steam Big Picture setups. Its goal is to keep your system clean and predictable after launching games that use third-party launchers (Ubisoft Connect, EA App, Epic, Battle.net, etc.).
 

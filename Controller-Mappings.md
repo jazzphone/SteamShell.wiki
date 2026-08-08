@@ -1,63 +1,87 @@
 # Controller Mappings
 
-**Wiki pages:** [Home](Home) • [Install](Install) • [Settings](Settings) • [Debugging](Debugging) • [Controller Mappings](Controller-Mappings) • [Splash Videos](Splash-Videos) • [Tips](Tips) • [Gotchas](Gotchas) • [Scoring](Scoring)
+Hold **View/Back** to turn the controller into a pointer and keyboard. Every button below
+can be remapped, with a separate action for a short press and a long press.
 
+If you would rather not hold View/Back, turn on **persistent mouse mode** in Settings.
 
-SteamShell provides a couch-friendly “controller mouse mode” that activates **only while holding View/Back**.
+## Which controllers work
 
-## Controller support (XInput)
+SteamShell reads controllers three ways, and picks automatically (`Backend=auto`):
 
-SteamShell’s controller layer uses **XInput**, which means it works best with Xbox-class controllers (Xbox One/Series, many XInput-compatible pads).
-If your controller is DirectInput-only (older/PS-style without an XInput mode), SteamShell may not see it unless it can present itself as XInput
-(e.g., via a driver/mode switch).
+| Backend | Used for |
+|---|---|
+| **RawInput** | Reads the pad directly. The only one that works inside Xbox FSE. |
+| **XInput** | Xbox-class controllers on the desktop. The fallback. |
+| **GameInput** | XFE companion only, tried between the two. |
 
-Tip: if Windows shows it as an Xbox controller in “Game Controllers”, it’s usually XInput.
+**Xbox-class pads work out of the box.** For anything else, RawInput has a built-in
+layout for the ROG Ally's controller and can be **taught** any other — see
+[Controller Learner](Controller-Learner).
 
+If Windows shows your pad as an Xbox controller under "Game Controllers", it is XInput
+and will work on the desktop regardless.
 
-## Default behavior (always when View/Back is held)
-- Right stick: mouse movement (RT often acts as “fast” movement depending on config)
-- Left stick: scroll wheel behavior (rate-limited)
-- D-pad: arrow keys
+> XInput reads zeros inside Xbox FSE. That is why RawInput exists and why the learner
+> matters if you use the companion.
 
-## Configurable buttons (Short + Long)
-- A, B, X, Y
-- LB, RB, LT, RT
-- Start/Menu
-- L3, R3
+## Fixed behaviour
 
-Mappings can be:
-- **Builtin actions** (LeftClick, RightClick, Enter, Esc, AltF4, TabTip, OSK, WinG, TaskManager, None)
-- **Recorded shortcuts** (Send-style chords captured via the Mapping UI)
+These are not remappable:
 
-## Default mappings (out of the box)
+| Input | Does |
+|---|---|
+| **Right stick** | Mouse pointer (RT = faster) |
+| **Left stick** | Scroll wheel |
+| **D-pad** | Arrow keys |
+| **L3 + R3 held** | [Quick Menu](Quick-Menu) |
 
-These are the default Short/Long actions for the editable buttons while **holding View/Back**.
+## Defaults
+
+While holding **View/Back**:
 
 | Button | Short press | Long press |
 |---|---|---|
-| **RB** | Left click | None |
-| **RT** | Right click | None |
-| **LT** | Ctrl+Shift+O | Ctrl+Shift+F |
-| **LB** | Ctrl+Alt+Tab | Task Manager |
-| **A** | Enter | None |
+| **A** | Enter | — |
 | **B** | Esc | Alt+F4 |
-| **X** | Touch keyboard (TabTip) | On‑Screen Keyboard (OSK) |
-| **Y** | Win+G (Game Bar) | None |
-| **Start/Menu** | None | None |
-| **L3** | None | None |
-| **R3** | None | None |
+| **X** | Touch keyboard | On-screen keyboard |
+| **Y** | Win+G (Game Bar) | — |
+| **LB** | Ctrl+Alt+Tab | Task Manager |
+| **RB** | Left click | — |
+| **LT** | Ctrl+Shift+O | Ctrl+Shift+F |
+| **RT** | Right click | — |
+| **Start** | **Windows Start menu** | **File Explorer** |
+| **L3** | — | — |
+| **R3** | — | — |
 
-Notes:
-- Stick + D‑pad behavior is fixed: **Right stick = mouse**, **Left stick = scroll**, **D‑pad = arrows**.
-- You can change any Short/Long action from the Mapping UI (Control Panel → Controller Mapping).
+## Changing them
 
+Settings → **Controller Mapping**. Each button takes either:
 
-## Mapping UI
-Open from the Control Panel → “Controller Mapping”.
-- Edit Short/Long actions per button
-- Record keyboard shortcuts without typing
-- Save to `SteamShellSettings.ini` under `[ControllerMap]`
+- a **built-in action** — LeftClick, RightClick, Enter, Esc, AltF4, TabTip, OSK, WinG,
+  TaskManager, StartMenu, Explorer, QuickMenu, ControlPanel, None
+- a **recorded shortcut** — press the chord and it captures it
 
-## Known UX limitation (recording)
-While recording a shortcut, Windows will also receive the keypress (e.g., Ctrl+Alt+Tab will show the switcher while capturing).
-The recorder will still capture the shortcut correctly.
+Saved to `[ControllerMap]` in your settings file as `Button.Short` / `Button.Long`.
+
+> **While recording, Windows sees the keys too.** Recording Ctrl+Alt+Tab will pop the
+> task switcher. The capture is still correct.
+
+## Cursor speed
+
+Settings → Controller & Cursor → **Controller mouse speed**, a slider measured in pixels
+per second at full stick deflection. Default 3200.
+
+In 2.0.0 this changed unit — it used to be pixels per poll tick, which tied cursor speed
+to how often a timer happened to fire and made the pointer visibly step along its path.
+Existing settings are converted automatically, so the cursor moves at the speed you were
+already used to.
+
+The Quick Menu can adjust it too, in steps of 200 px/s.
+
+## The companion speaks differently
+
+XFE labels some actions in Xbox FSE's vocabulary — "Game Bar" for Win+G, "Back / Escape"
+for Esc — and offers TaskView, WindowsDesktop and Settings actions the shell does not.
+The shell offers ControlPanel instead. The underlying resolution is shared; only the
+labels differ.
