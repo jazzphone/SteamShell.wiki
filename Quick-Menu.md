@@ -1,58 +1,76 @@
 # Quick Menu
+The Quick Menu is SteamShell's controller-first surface. It draws over whatever
+is in front — Steam Big Picture, a game, or the desktop — and closes back to it.
 
-The Quick Menu is how you drive SteamShell from the couch. It is controller-first — no
-keyboard, no pointer needed — and it is the same menu in both products.
+**Controls:** D-pad moves · **A** selects · **B** goes back · **Left/Right**
+adjusts a value without leaving the row · **Delete** closes the selected window
+on the Task Switcher page · **Home/End** jump to the first and last row.
 
-## Opening it
+Every row shows its live value on the right, so the menu is a status readout as
+much as a control panel.
 
-- **Hold L3 + R3** for about half a second, or
-- `Ctrl+Alt+Shift+Q`, or
-- the notification-area icon
+## Quick Menu main page
 
-Hold the sticks again, or press **B**, to close.
+The top level. Every row shows its current value on the right, so the menu doubles as a status readout — you can see the active audio device, resolution, refresh rate, scale and RTSS state without selecting anything.
 
-The hold is deliberate. Firing on the press edge meant a stray grip during a game could
-throw the menu over what you were playing.
+![Quick Menu main page over Steam Big Picture](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-main.png)
 
-## Driving it
+## Audio
 
-| Input | Does |
-|---|---|
-| **D-pad up/down** | Move between rows |
-| **D-pad left/right** | Change the selected row's value |
-| **A** | Activate the row |
-| **B** | Back, or close from the main page |
-| **X** | Close the selected window (Tasks page) |
-| **Right stick** | Pointer, when you want one |
+Output device, volume and mute. Left/Right cycles the output device in place; there is no separate dialog to get lost in.
 
-Rows that only display something are inert — they skip rather than sitting there doing
-nothing when you press A.
+![Quick Menu Audio page showing Output, Volume and Mute](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-audio.png)
 
-## Pages
+## Display & HDR
 
-**Main** — the things you reach for: display mode, HDR, audio output, frame cap, and
-whatever you have put there. The layout is yours; see below.
+HDR, resolution, refresh rate and scale, read live from Windows DisplayConfig. **Apply** commits the selection and shows CURRENT when what is on screen already matches.
 
-**Tasks** — every open window, paginated. Select one to switch to it, **X** to close it,
-or hold **X** to force-close something that has stopped responding.
+![Quick Menu Display and HDR page showing HDR off, 3840x2160, 60 Hz, 300 percent scale](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-display-hdr.png)
 
-**Settings** — the settings worth changing from the sofa, without opening the full
-editor: controller mouse speed, cursor hide delay, accent colour, and similar.
+## RTSS & Performance
 
-**Game Detection** — what the focus scorer currently thinks is running and why. Useful
-when it picks the wrong window; see [Focus & scoring](Scoring).
+Overlay on/off and the frame limit, driven through RivaTuner Statistics Server. **Save Limit To Profile** writes the cap to the foreground game's own RTSS profile — the status text tells you what it would target right now.
 
-## Rearranging it
+![Quick Menu RTSS and Performance page showing Overlay on and a 158 FPS preset frame limit](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-rtss-performance.png)
 
-Settings → Quick Menu → **Layout Manager** lets you reorder the main page and hide rows
-you never use. Move rows with the D-pad, toggle them on and off, and there is a restore
-button if you want the defaults back.
+## Current App
 
-## Notes
+Per-application actions for whatever was in front when the menu opened: add it to automatic mouse mode, keep it always in focus, protect it from Launcher Cleanup, or exclude it from desktop mouse mode.
 
-- The menu cannot make controller APIs exclusive. A game or background app can still read
-  the same input while the menu is open.
-- On a very large or high-DPI display the menu measures the real window rather than
-  trusting logical sizes, which is why it may take a frame to settle when it first opens.
-- The status line at the bottom is the momentary message surface. The log is the
-  permanent one.
+![Quick Menu Current App page showing Automatic Mouse, Always In Focus, Protect From Cleanup and Exclude From Desktop Mouse](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-current-app.png)
+
+## System
+
+Exit Steam to the desktop, see what the window engine currently scores as a game, close SteamShell, or sleep, restart and shut down the machine.
+
+![Quick Menu System page showing Exit Steam To Desktop, Game Detection, Current Application, Exit SteamShell, Sleep, Restart PC and Shut Down](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-system.png)
+
+## Settings submenu
+
+The settings a controller can reach without a keyboard, grouped the same way the desktop editor is. **Open Full Settings Editor** hands off to the desktop window when you need a key that is not here.
+
+![Quick Menu Settings submenu listing General, Controller, Focus, RTSS, Windows Settings and Open Full Settings Editor](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-settings.png)
+
+## Settings → General & Startup
+
+Startup splash, taskbar hiding and the black desktop background. Rows that only take effect on the next boot say so rather than pretending to apply now.
+
+![Quick Menu General and Startup page showing Startup Splash, Hide Taskbar In Shell, Black Desktop Background and Quick Menu Accent](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-settings-general-startup.png)
+
+## Settings → Controller & Cursor
+
+Controller mouse mode and speed, cursor auto-hide and delay, and where the pointer parks when it gets out of the way.
+
+![Quick Menu Controller and Cursor page showing Controller Mouse, speed, Auto-Hide Cursor, hide delay and mouse parking](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-settings-controller-cursor.png)
+
+## Settings → Focus & Windows
+
+The shell half: Steam refocus, Game Foreground Assist, AlwaysFocus and the coordinated window engine, with the live state of the current focus-assistance session.
+
+![Quick Menu Focus and Windows page showing Steam Refocus, Game Foreground Assist, AlwaysFocus Support and Window Management](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-settings-focus-windows.png)
+
+## Settings → RTSS & Performance
+
+Whether RTSS integration is on, how the overlay and limiter controls are bound, and the preset frame cap the Quick Menu offers.
+
+![Quick Menu RTSS and Performance settings page showing RTSS Integration, Overlay Controls, Frame Limiter Controls and Preset Frame Cap](https://raw.githubusercontent.com/jazzphone/SteamShell/main/SteamShell/images/quickmenu-settings-rtss-performance.png)
