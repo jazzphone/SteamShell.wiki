@@ -3,7 +3,8 @@
 Three ways to change things, in order of convenience:
 
 1. **[Quick Menu](Quick-Menu)** — the handful you actually change from the sofa.
-2. **Settings editor** — `Ctrl+Alt+Shift+S`. Everything, by category, controller-drivable.
+2. **[Settings editor](Settings-Editor)** — `Ctrl+Alt+Shift+S`. Everything, by category,
+   controller-drivable.
 3. **The INI file** — hand-edit, then `Ctrl+Alt+Shift+R` to reload.
 
 The editor is the right answer almost always. It validates what you type, greys out rows

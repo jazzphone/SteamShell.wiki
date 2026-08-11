@@ -8,6 +8,8 @@
 **Using it**
 * [Quick Menu](Quick-Menu)
 * [Settings](Settings)
+* [Settings editor](Settings-Editor)
+* [Desktop & tray](Desktop-and-Tray)
 * [Tips](Tips)
 
 **Controller**
