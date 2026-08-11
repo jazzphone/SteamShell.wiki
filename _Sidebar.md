@@ -6,6 +6,7 @@
 * [Which product?](Install#which-product-do-i-want)
 
 **Using it**
+* [Shell & Alongside](Shell-And-Alongside-Modes)
 * [Quick Menu](Quick-Menu)
 * [Settings](Settings)
 * [Settings editor](Settings-Editor)

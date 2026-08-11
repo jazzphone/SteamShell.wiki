@@ -11,17 +11,33 @@ The released `.exe` is already compiled and needs none of that.
 
 ## Which product do I want?
 
-|  | **SteamShell** | **SteamShell XFE** |
-|---|---|---|
-| Replaces the Windows shell | **Yes** | No |
-| Boots to Steam Big Picture | Yes | No — you use Xbox FSE |
-| Controller pointer + Quick Menu | Yes | Yes |
-| Window management, focus assist | Full | Lightweight assist |
-| Display / HDR / audio / RTSS | Yes | Yes |
-| If it goes wrong | You may need to restore the shell | Close it |
+There are **three** answers, not two. SteamShell itself runs in either of two modes, and
+they are the same executable and the same settings file.
 
-**Not sure? Start with XFE.** It is portable, changes nothing permanent, and gives you
-the controller experience. Move to the shell replacement once you trust it.
+|  | **Shell mode** | **Alongside mode** | **SteamShell XFE** |
+|---|---|---|---|
+| Replaces the Windows shell | **Yes** | No | No |
+| Boots to Steam Big Picture | Yes | Yes | No — you use Xbox FSE |
+| Controller pointer + Quick Menu | Yes | Yes | Yes |
+| Window management, focus assist | Full | Off, by design | Lightweight assist |
+| Taskbar hiding, desktop backdrop | Yes | No — Explorer owns them | No |
+| Display / HDR / audio / RTSS | Yes | Yes | Yes |
+| Launcher Cleanup | Yes | Yes | Lightweight |
+| If it goes wrong | You may need to restore the shell | Close it | Close it |
+
+**Not sure? Start in Alongside mode.** Nothing is written to the shell registry, Explorer
+keeps the desktop and the taskbar, and you still get the Quick Menu, the controller
+pointer, RTSS control and Launcher Cleanup. If your machine runs Xbox FSE rather than
+Steam Big Picture, install **XFE** instead.
+
+You can convert either way later, from Settings, without reinstalling.
+
+### Why the window engine is off in Alongside mode
+
+Because that mode assumes a keyboard and mouse are within reach. A program rearranging
+and refocusing windows on an ordinary desktop is an annoyance rather than a help — the
+focus engine earns its place when Big Picture is the only thing you can see, not when you
+have a taskbar.
 
 ## Installing
 
@@ -40,7 +56,11 @@ It walks through:
   the folder), or *Portable* (runs where it sits, nothing registered).
 - **Applications** — Steam is required and is detected automatically. RTSS is optional.
 - **Shell registration** — whether SteamShell becomes the Windows shell. **This is the
-  step with consequences.** You can skip it and launch manually first.
+  step with consequences**, and it is the one that chooses your mode:
+  - **Ticked** → Shell mode. Winlogon starts SteamShell instead of Explorer.
+  - **Cleared** → Alongside mode. Nothing is written to the shell registry, and the
+    installed copy is told so, which is why it comes up behaving like an ordinary
+    program rather than one that thinks it owns a desktop it was never given.
 - **Auto-login** — optional, so a console-style box boots straight in.
 
 Everything it does is reversible from Settings → Advanced, and it records what it
@@ -48,10 +68,30 @@ installed so a later run can tell a moved installation from a fresh one.
 
 ## Trying it without committing
 
-Register **nothing** and just run `SteamShell.exe`. It will launch Big Picture and manage
-focus without touching the shell registry. Close it and you're back to normal.
+**Install in Alongside mode** — clear the shell-registration box in Setup. SteamShell
+launches Big Picture and gives you the Quick Menu, the controller pointer, RTSS control
+and Launcher Cleanup, while Explorer keeps the desktop and the taskbar. Nothing is written
+to the shell registry. Close it and you are back to normal.
 
-Safer still: install **XFE** instead, which never touches the shell at all.
+Alongside is not a crippled trial mode; it is a supported way to run the program, and the
+one to choose if you want the controller experience on a PC you also use normally.
+
+If you run Xbox FSE rather than Steam Big Picture, install **XFE** instead.
+
+## Switching between Shell and Alongside
+
+**Settings → Advanced & Logging → "Switch to Shell Mode…"**, or **"Switch to Alongside
+Mode…"** depending which you are in — the button names its destination.
+
+It writes the setting *and* the shell registry together, because either alone leaves a
+half-converted machine: the setting without the registry gives you a session that stands
+down its shell features while Winlogon still starts it as the shell, and the registry
+without the setting gives the reverse.
+
+A restart is required and the converter says so rather than doing it for you. Which mode
+you are in is read once at startup, and flipping presentation ownership underneath a live
+session would mean starting or stopping the taskbar guard and desktop backdrop against a
+desktop already drawn the other way.
 
 ## Making it the shell
 

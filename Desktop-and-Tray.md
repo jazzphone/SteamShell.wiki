@@ -21,6 +21,16 @@ keyboard and mouse alone, with no controller involved.
 An **Installation moved** item appears above these when the recorded install path no
 longer matches reality; it opens Setup Assistant to re-record it.
 
+## In Alongside mode
+
+**Return to SteamShell** and **Exit Steam to Desktop** are not drawn. Neither has anything
+to offer: the first would hand SteamShell a presentation takeover the user opted out of
+for the session, and the second would offer to leave a desktop that was never left.
+
+Everything else is the same, and the tray matters more there — in Alongside mode it is the
+main way to reach SteamShell, because there is no shell surface to summon it from. See
+[Shell & Alongside modes](Shell-And-Alongside-Modes).
+
 ## Why the controller learner is in the tray
 
 A learned profile that came out wrong does not merely fail to help — it reads as a stick

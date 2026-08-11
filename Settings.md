@@ -11,6 +11,15 @@ The editor is the right answer almost always. It validates what you type, greys 
 that another setting has made irrelevant, and stages every change so a failed save cannot
 leave you with a half-written settings file.
 
+## Choosing how SteamShell runs
+
+`[Features] ReplaceWindowsShell` decides whether SteamShell replaces the Windows shell or
+runs alongside Explorer. It is read **once at startup**, and editing it by hand does not
+move the shell registry value on its own.
+
+Use **Advanced & Logging → "Switch to Shell Mode…"** (or "Switch to Alongside Mode…") to
+change both together. See [Shell & Alongside modes](Shell-And-Alongside-Modes).
+
 ## Where the file lives
 
 `SteamShellSettings.ini` beside the executable, or in the data directory chosen at setup.

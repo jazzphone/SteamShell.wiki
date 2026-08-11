@@ -3,15 +3,24 @@
 Reader-friendly documentation for **SteamShell 2.0.0** and its **XFE companion**.
 Short, focused pages — the sidebar has everything.
 
-> **SteamShell replaces the Windows shell.** Test it on a machine you can restore.
-> `Ctrl+Alt+Shift+E` registers Explorer as the shell again and closes SteamShell.
-> Learn that key before you need it. The XFE companion carries none of this risk.
+> **In Shell mode, SteamShell replaces the Windows shell.** Test it on a machine you can
+> restore. `Ctrl+Alt+Shift+E` registers Explorer as the shell again and closes SteamShell.
+> Learn that key before you need it.
+>
+> **Alongside mode and the XFE companion never write that registry value** and carry none
+> of this risk.
 
 ## What is SteamShell?
 
 A Windows "boot to Steam Big Picture" shell replacement. It launches Big Picture, keeps
 the right window in front, and gives you a controller-driven pointer, a Quick Menu, and
 console-style control over display, audio and frame limiting — without a keyboard.
+
+SteamShell runs in either of **two modes**. *Shell mode* is the takeover described above.
+*Alongside mode* is the same program as an ordinary application: Explorer keeps the
+desktop and the taskbar, nothing touches the shell registry, and you still get the Quick
+Menu, the controller pointer, RTSS control and Launcher Cleanup. Pick one at install and
+convert later from Settings — see [Shell & Alongside modes](Shell-And-Alongside-Modes).
 
 **SteamShell XFE** is the same controller layer for people running Windows' Xbox Full
 Screen Experience instead. It changes nothing about your shell.
@@ -24,6 +33,7 @@ Both are version 2.0.0 and share most of their code.
 |---|---|
 | Install it | [Install](Install) |
 | Decide which product | [Which product?](Install#which-product-do-i-want) |
+| Run it without replacing the shell | [Shell & Alongside modes](Shell-And-Alongside-Modes) |
 | Drive it from the couch | [Quick Menu](Quick-Menu) |
 | Change a setting | [Settings](Settings) |
 | See the settings editor | [Settings Editor](Settings-Editor) |
